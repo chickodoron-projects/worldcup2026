@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מונדיאל 2026 - דאשבורד ניחושים</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #F5C518;
+    --gold-dark: #C9A010;
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #1a1a24;
+    --border: #2a2a3a;
+    --text: #e8e8f0;
+    --text-dim: #7a7a9a;
+    --green: #00e676;
+    --red: #ff1744;
+    --blue: #2979ff;
+    --draw: #ff9800;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Heebo', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* RTL text elements */
+  .rtl { direction: rtl; unicode-bidi: embed; }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0a0a0f 0%, #1a1010 40%, #0a0a0f 100%);
+    border-bottom: 2px solid var(--gold);
+    padding: 24px 20px 20px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 30px rgba(245,197,24,0.15);
+    direction: rtl;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+
+  .trophy { font-size: 2.2rem; }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: var(--gold);
+    letter-spacing: 3px;
+    line-height: 1;
+  }
+
+  .subtitle {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    font-weight: 300;
+    margin-top: 4px;
+  }
+
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    display: block;
+  }
+
+  /* TABS */
+  .tabs-wrap {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 130px;
+    z-index: 99;
+    direction: rtl;
+  }
+  .tabs-wrap::-webkit-scrollbar { display: none; }
+
+  .tabs {
+    display: flex;
+    gap: 4px;
+    min-width: max-content;
+    padding: 8px 0;
+  }
+
+  .tab {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-dim);
+    font-family: 'Heebo', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .tab:hover {
+    color: var(--text);
+    border-color: var(--border);
+    background: var(--bg3);
+  }
+
+  .tab.active {
+    background: var(--gold);
+    color: #000;
+    border-color: var(--gold);
+    font-weight: 900;
+  }
+
+  /* GROUP PANEL */
+  .group-panel { display: none; padding: 16px 12px; direction: rtl; }
+  .group-panel.active { display: block; }
+
+  .group-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    direction: rtl;
+  }
+
+  .group-letter {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .group-teams {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+  }
+
+  .group-teams span {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* MATCH CARD */
+  .match-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .match-card:hover {
+    border-color: rgba(245,197,24,0.4);
+  }
+
+  .match-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    flex-wrap: wrap;
+    gap: 4px;
+    direction: rtl;
+  }
+
+  .match-date { font-weight: 700; color: var(--gold); }
+  .match-venue { font-size: 0.68rem; }
+  .match-round {
+    background: var(--border);
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 0.65rem;
+  }
+
+  .match-body {
+    padding: 14px;
+    direction: ltr;
+  }
+
+  .teams-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .team {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    direction: rtl;
+  }
+
+  .team.away {
+    align-items: flex-start;
+    direction: rtl;
+  }
+
+  .team-flag {
+    font-size: 1.8rem;
+    margin-bottom: 3px;
+  }
+
+  .team-name {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+
+  .team-rank {
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    margin-top: 1px;
+  }
+
+  .vs-block {
+    text-align: center;
+  }
+
+  .predicted-score {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 3px;
+    line-height: 1;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .predicted-score.home-win { color: var(--green); border-color: rgba(0,230,118,0.3); }
+  .predicted-score.away-win { color: var(--red); border-color: rgba(255,23,68,0.3); }
+  .predicted-score.draw { color: var(--draw); border-color: rgba(255,152,0,0.3); }
+
+  .vs-label {
+    font-size: 0.6rem;
+    color: var(--text-dim);
+    margin-top: 4px;
+    letter-spacing: 1px;
+  }
+
+  /* WIN BAR */
+  .win-bar-wrap {
+    margin-bottom: 10px;
+  }
+
+  .win-bar-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.68rem;
+    margin-bottom: 4px;
+  }
+
+  .win-bar-labels .home-pct { color: var(--green); font-weight: 700; }
+  .win-bar-labels .draw-pct { color: var(--draw); font-weight: 700; }
+  .win-bar-labels .away-pct { color: var(--red); font-weight: 700; }
+
+  .win-bar {
+    height: 6px;
+    border-radius: 3px;
+    display: flex;
+    overflow: hidden;
+    gap: 2px;
+  }
+
+  .bar-home { background: var(--green); border-radius: 3px 0 0 3px; }
+  .bar-draw { background: var(--draw); }
+  .bar-away { background: var(--red); border-radius: 0 3px 3px 0; }
+
+  /* H2H SECTION */
+  .h2h-section {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    direction: rtl;
+  }
+
+  .h2h-title {
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .h2h-title::before {
+    content: '';
+    display: inline-block;
+    width: 12px;
+    height: 2px;
+    background: var(--gold);
+  }
+
+  .h2h-results {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .h2h-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.73rem;
+    padding: 3px 0;
+    border-bottom: 1px solid rgba(42,42,58,0.5);
+  }
+
+  .h2h-row:last-child { border-bottom: none; }
+
+  .h2h-year { color: var(--text-dim); font-size: 0.65rem; min-width: 45px; }
+  .h2h-comp { color: var(--text-dim); font-size: 0.65rem; flex: 1; text-align: center; }
+  .h2h-score-cell {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    min-width: 55px;
+    text-align: center;
+  }
+
+  .h2h-no-data {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  .h2h-summary {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .h2h-summary-item {
+    font-size: 0.68rem;
+    background: var(--bg3);
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+
+  .h2h-summary-item .val { font-weight: 700; }
+  .h2h-summary-item .val.g { color: var(--green); }
+  .h2h-summary-item .val.d { color: var(--draw); }
+  .h2h-summary-item .val.r { color: var(--red); }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    padding: 12px;
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    flex-wrap: wrap;
+    direction: rtl;
+  }
+
+  .legend-item { display: flex; align-items: center; gap: 5px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  /* DISCLAIMER */
+  .disclaimer {
+    background: rgba(245,197,24,0.05);
+    border: 1px solid rgba(245,197,24,0.2);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 16px 12px;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+    direction: rtl;
+  }
+
+  .disclaimer strong { color: var(--gold); }
+
+  /* MY PICKS */
+  .my-pick-wrap {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    direction: rtl;
+  }
+
+  .my-pick-label {
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .pick-btns {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    direction: ltr;
+  }
+
+  .pick-btn {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-family: 'Heebo', sans-serif;
+    font-size: 0.68rem;
+    padding: 4px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .pick-btn:hover { border-color: var(--gold); color: var(--text); }
+  .pick-btn.selected-1 { background: rgba(0,230,118,0.15); border-color: var(--green); color: var(--green); }
+  .pick-btn.selected-X { background: rgba(255,152,0,0.15); border-color: var(--draw); color: var(--draw); }
+  .pick-btn.selected-2 { background: rgba(255,23,68,0.15); border-color: var(--red); color: var(--red); }
+
+  .pick-score-input {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    width: 70px;
+    padding: 3px 8px;
+    border-radius: 5px;
+    text-align: center;
+    letter-spacing: 2px;
+  }
+
+  .pick-score-input:focus { outline: none; border-color: var(--gold); }
+  .pick-score-input::placeholder { color: var(--text-dim); font-size: 0.7rem; }
+
+  /* MATCHDAY SEPARATOR */
+  .matchday-sep {
+    text-align: center;
+    padding: 8px 0;
+    margin: 16px 0 10px;
+    position: relative;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    font-weight: 700;
+    direction: rtl;
+  }
+
+  .matchday-sep::before, .matchday-sep::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: calc(50% - 70px);
+    height: 1px;
+    background: var(--border);
+  }
+
+  .matchday-sep::before { right: 0; }
+  .matchday-sep::after { left: 0; }
+
+  @media (max-width: 480px) {
+    .teams-row { gap: 6px; }
+    .predicted-score { font-size: 1.6rem; }
+    .team-flag { font-size: 1.4rem; }
+    .team-name { font-size: 0.82rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <span class="trophy">🏆</span>
+    <div>
+      <h1>מונדיאל 2026 - ניחושים</h1>
+      <div class="subtitle">72 משחקי שלב הבתים | תחזיות + היסטוריה + תוצאה מנחשת</div>
+    </div>
+    <span class="trophy">⚽</span>
+  </div>
+  <div class="stats-bar">
+    <div class="stat-item"><span class="stat-num">72</span><span class="stat-label">משחקים</span></div>
+    <div class="stat-item"><span class="stat-num">12</span><span class="stat-label">בתים</span></div>
+    <div class="stat-item"><span class="stat-num">48</span><span class="stat-label">קבוצות</span></div>
+    <div class="stat-item"><span class="stat-num">11/6</span><span class="stat-label">פתיחה</span></div>
+    <div class="stat-item"><span class="stat-num">27/6</span><span class="stat-label">סיום בתים</span></div>
+  </div>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-group="A">בית A</button>
+    <button class="tab" data-group="B">בית B</button>
+    <button class="tab" data-group="C">בית C</button>
+    <button class="tab" data-group="D">בית D</button>
+    <button class="tab" data-group="E">בית E</button>
+    <button class="tab" data-group="F">בית F</button>
+    <button class="tab" data-group="G">בית G</button>
+    <button class="tab" data-group="H">בית H</button>
+    <button class="tab" data-group="I">בית I</button>
+    <button class="tab" data-group="J">בית J</button>
+    <button class="tab" data-group="K">בית K</button>
+    <button class="tab" data-group="L">בית L</button>
+  </div>
+</div>
+
+<div id="panels"></div>
+
+<div class="legend">
+  <span class="legend-item"><span class="legend-dot" style="background:var(--green)"></span> ניצחון קבוצה ראשונה</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--draw)"></span> תיקו</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--red)"></span> ניצחון קבוצה שנייה</span>
+  <span class="legend-item"><span style="color:var(--gold)">★</span> בנקר (תחזית ביטחון גבוה)</span>
+</div>
+
+<div class="disclaimer">
+  <strong>⚠️ מקורות ואזהרות:</strong> תחזיות מבוססות על מודל 100,000 סימולציות (1960tips.com) + נתוני הימורים בינלאומיים (DraftKings, OddsPortal). היסטוריית עימותים ממונדיאלים קודמים בלבד. <strong>תחזית תוצאה מדויקת היא ספקולציה סטטיסטית - לא ערובה.</strong> משחקים שהתקיימו כבר מוצגים עם תוצאה אמיתית (סמן 🔴 חי).
+</div>
+
+<script>
+// ==================== DATA ====================
+const GROUPS = {
+  A: {
+    teams: "מקסיקו | דרום אפריקה | קוריאה | צ'כיה",
+    matches: [
+      {
+        date:"11/6", md:1, home:"מקסיקו", homeFlag:"🇲🇽", away:"דרום אפריקה", awayFlag:"🇿🇦",
+        venue:"Estadio Azteca, מקסיקו סיטי",
+        pred:"2-0", predType:"home",
+        homeW:87, draw:1, awayW:12,
+        banker:false,
+        h2h: {
+          games:[
+            {year:2010, comp:"מונדיאל", score:"1-1", note:"דרום אפריקה-מקסיקו, יוהנסבורג"}
+          ],
+          summary:{home:0, draw:1, away:0}
+        }
+      },
+      {
+        date:"11/6", md:1, home:"קוריאה", homeFlag:"🇰🇷", away:"צ'כיה", awayFlag:"🇨🇿",
+        venue:"Estadio Akron, גואדלחרה",
+        pred:"1-2", predType:"away",
+        homeW:13, draw:22, awayW:64,
+        banker:false,
+        h2h: {
+          games:[
+            {year:2006, comp:"מונדיאל", score:"2-3", note:"קוריאה-צ'כיה, גרמניה"}
+          ],
+          summary:{home:0, draw:0, away:1}
+        }
+      },
+      {
+        date:"18/6", md:2, home:"דרום אפריקה", homeFlag:"🇿🇦", away:"צ'כיה", awayFlag:"🇨🇿",
+        venue:"Mercedes-Benz Stadium, אטלנטה",
+        pred:"0-2", predType:"away",
+        homeW:15, draw:23, awayW:62,
+        banker:false,
+        h2h: {
+          games:[], summary:{home:0, draw:0, away:0}
+        }
+      },
+      {
+        date:"18/6", md:2, home:"מקסיקו", homeFlag:"🇲🇽", away:"קוריאה", awayFlag:"🇰🇷",
+        venue:"Estadio Akron, גואדלחרה",
+        pred:"2-0", predType:"home",
+        homeW:88, draw:1, awayW:11,
+        banker:false,
+        h2h: {
+          games:[
+            {year:1998, comp:"מונדיאל", score:"3-1", note:"מקסיקו"},
+          ],
+          summary:{home:2, draw:1, away:0}
+        }
+      },
+      {
+        date:"24/6", md:3, home:"צ'כיה", homeFlag:"🇨🇿", away:"מקסיקו", awayFlag:"🇲🇽",
+        venue:"Estadio Azteca, מקסיקו סיטי",
+        pred:"1-2", predType:"away",
+        homeW:13, draw:22, awayW:65,
+        banker:false,
+        h2h: { games:[], summary:{home:0, draw:0, away:0} }
+      },
+      {
+        date:"24/6", md:3, home:"דרום אפריקה", homeFlag:"🇿🇦", away:"קוריאה", awayFlag:"🇰🇷",
+        venue:"Estadio BBVA, מונטריי",
+        pred:"1-1", predType:"draw",
+        homeW:39, draw:27, awayW:34,
+        banker:false,
+        h2h: {
+          games:[
+            {year:2010, comp:"מונדיאל", score:"2-2", note:"גרופ סטייג'"}
+          ],
+          summary:{home:0, draw:1, away:1}
+        }
+      }
+    ]
+  },
+  B: {
+    teams: "קנדה | בוסניה | קטאר | שוויץ",
+    matches: [
+      {
+        date:"12/6", md:1, home:"קנדה", homeFlag:"🇨🇦", away:"בוסניה", awayFlag:"🇧🇦",
+        venue:"BMO Field, טורונטו",
+        pred:"1-0", predType:"home",
+        homeW:45, draw:27, awayW:28,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"13/6", md:1, home:"קטאר", homeFlag:"🇶🇦", away:"שוויץ", awayFlag:"🇨🇭",
+        venue:"Levi's Stadium, סנטה קלרה",
+        pred:"0-3", predType:"away",
+        homeW:10, draw:16, awayW:74,
+        banker:false,
+        h2h: {
+          games:[
+            {year:2022, comp:"מונדיאל", score:"1-3", note:"קטאר-שוויץ"}
+          ],
+          summary:{home:0, draw:0, away:1}
+        }
+      },
+      {
+        date:"18/6", md:2, home:"שוויץ", homeFlag:"🇨🇭", away:"בוסניה", awayFlag:"🇧🇦",
+        venue:"SoFi Stadium, לוס אנג'לס",
+        pred:"1-0", predType:"home",
+        homeW:45, draw:27, awayW:28,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"18/6", md:2, home:"קנדה", homeFlag:"🇨🇦", away:"קטאר", awayFlag:"🇶🇦",
+        venue:"BC Place, ונקובר",
+        pred:"3-0", predType:"home",
+        homeW:88, draw:1, awayW:11,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"24/6", md:3, home:"בוסניה", homeFlag:"🇧🇦", away:"קטאר", awayFlag:"🇶🇦",
+        venue:"Lumen Field, סיאטל",
+        pred:"1-0", predType:"home",
+        homeW:46, draw:27, awayW:27,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"24/6", md:3, home:"שוויץ", homeFlag:"🇨🇭", away:"קנדה", awayFlag:"🇨🇦",
+        venue:"BC Place, ונקובר",
+        pred:"1-1", predType:"draw",
+        homeW:36, draw:27, awayW:37,
+        banker:false,
+        h2h: {
+          games:[
+            {year:2022, comp:"מונדיאל", score:"1-0", note:"שוויץ-קנדה"}
+          ],
+          summary:{home:1, draw:0, away:0}
+        }
+      }
+    ]
+  },
+  C: {
+    teams: "ברזיל | מרוקו | האיטי | סקוטלנד",
+    matches: [
+      {
+        date:"13/6", md:1, home:"ברזיל", homeFlag:"🇧🇷", away:"מרוקו", awayFlag:"🇲🇦",
+        venue:"MetLife Stadium, ניו ג'רסי",
+        pred:"1-0", predType:"home",
+        homeW:57, draw:25, awayW:19,
+        banker:false,
+        h2h: {
+          games:[
+            {year:1998, comp:"מונדיאל", score:"3-0", note:"ברזיל-מרוקו"}
+          ],
+          summary:{home:2, draw:0, away:0}
+        }
+      },
+      {
+        date:"13/6", md:1, home:"האיטי", homeFlag:"🇭🇹", away:"סקוטלנד", awayFlag:"🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+        venue:"Gillette Stadium, פוקסבורו",
+        pred:"0-1", predType:"away",
+        homeW:13, draw:22, awayW:66,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"19/6", md:2, home:"סקוטלנד", homeFlag:"🏴󠁧󠁢󠁳󠁣󠁴󠁿", away:"מרוקו", awayFlag:"🇲🇦",
+        venue:"Gillette Stadium, פוקסבורו",
+        pred:"0-2", predType:"away",
+        homeW:9, draw:19, awayW:72,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"19/6", md:2, home:"ברזיל", homeFlag:"🇧🇷", away:"האיטי", awayFlag:"🇭🇹",
+        venue:"Lincoln Financial Field, פילדלפיה",
+        pred:"3-0", predType:"home",
+        homeW:88, draw:1, awayW:11,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"24/6", md:3, home:"סקוטלנד", homeFlag:"🏴󠁧󠁢󠁳󠁣󠁴󠁿", away:"ברזיל", awayFlag:"🇧🇷",
+        venue:"Hard Rock Stadium, מיאמי",
+        pred:"0-2", predType:"away",
+        homeW:9, draw:21, awayW:70,
+        banker:false,
+        h2h: {
+          games:[
+            {year:1974, comp:"מונדיאל", score:"0-0", note:"ברזיל-סקוטלנד"},
+            {year:1982, comp:"מונדיאל", score:"4-1", note:"ברזיל-סקוטלנד"}
+          ],
+          summary:{home:0, draw:1, away:2}
+        }
+      },
+      {
+        date:"24/6", md:3, home:"מרוקו", homeFlag:"🇲🇦", away:"האיטי", awayFlag:"🇭🇹",
+        venue:"Mercedes-Benz Stadium, אטלנטה",
+        pred:"3-0", predType:"home",
+        homeW:72, draw:19, awayW:9,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      }
+    ]
+  },
+  D: {
+    teams: "ארה\"ב | פרגוואי | אוסטרליה | טורקיה",
+    matches: [
+      {
+        date:"12/6", md:1, home:"ארה\"ב", homeFlag:"🇺🇸", away:"פרגוואי", awayFlag:"🇵🇾",
+        venue:"SoFi Stadium, לוס אנג'לס",
+        pred:"1-0", predType:"home",
+        homeW:35, draw:27, awayW:38,
+        banker:false,
+        h2h: {
+          games:[
+            {year:1930, comp:"מונדיאל", score:"3-0", note:"ארה\"ב-פרגוואי"}
+          ],
+          summary:{home:1, draw:1, away:0}
+        }
+      },
+      {
+        date:"13/6", md:1, home:"אוסטרליה", homeFlag:"🇦🇺", away:"טורקיה", awayFlag:"🇹🇷",
+        venue:"BC Place, ונקובר",
+        pred:"1-1", predType:"draw",
+        homeW:39, draw:27, awayW:34,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:1,away:0} }
+      },
+      {
+        date:"19/6", md:2, home:"ארה\"ב", homeFlag:"🇺🇸", away:"אוסטרליה", awayFlag:"🇦🇺",
+        venue:"Lumen Field, סיאטל",
+        pred:"2-0", predType:"home",
+        homeW:41, draw:27, awayW:32,
+        banker:false,
+        h2h: {
+          games:[
+            {year:2014, comp:"ידידות", score:"2-0", note:"ארה\"ב"}
+          ],
+          summary:{home:2, draw:1, away:1}
+        }
+      },
+      {
+        date:"19/6", md:2, home:"פרגוואי", homeFlag:"🇵🇾", away:"טורקיה", awayFlag:"🇹🇷",
+        venue:"Levi's Stadium, סנטה קלרה",
+        pred:"1-0", predType:"home",
+        homeW:41, draw:27, awayW:32,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"25/6", md:3, home:"טורקיה", homeFlag:"🇹🇷", away:"ארה\"ב", awayFlag:"🇺🇸",
+        venue:"SoFi Stadium, לוס אנג'לס",
+        pred:"1-2", predType:"away",
+        homeW:30, draw:27, awayW:43,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:1,away:0} }
+      },
+      {
+        date:"25/6", md:3, home:"פרגוואי", homeFlag:"🇵🇾", away:"אוסטרליה", awayFlag:"🇦🇺",
+        venue:"Levi's Stadium, סנטה קלרה",
+        pred:"1-0", predType:"home",
+        homeW:42, draw:27, awayW:31,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      }
+    ]
+  },
+  E: {
+    teams: "גרמניה | קורסאו | חוף שנהב | אקוודור",
+    matches: [
+      {
+        date:"14/6", md:1, home:"גרמניה", homeFlag:"🇩🇪", away:"קורסאו", awayFlag:"🇨🇼",
+        venue:"NRG Stadium, יוסטון",
+        pred:"4-0", predType:"home",
+        homeW:86, draw:2, awayW:12,
+        banker:true,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"14/6", md:1, home:"חוף שנהב", homeFlag:"🇨🇮", away:"אקוודור", awayFlag:"🇪🇨",
+        venue:"Lincoln Financial Field, פילדלפיה",
+        pred:"0-2", predType:"away",
+        homeW:38, draw:27, awayW:35,
+        banker:false,
+        h2h: {
+          games:[
+            {year:2006, comp:"מונדיאל", score:"2-3", note:"חוף שנהב-אקוודור"}
+          ],
+          summary:{home:0, draw:0, away:1}
+        }
+      },
+      {
+        date:"20/6", md:2, home:"גרמניה", homeFlag:"🇩🇪", away:"חוף שנהב", awayFlag:"🇨🇮",
+        venue:"BMO Field, טורונטו",
+        pred:"2-0", predType:"home",
+        homeW:86, draw:2, awayW:12,
+        banker:false,
+        h2h: {
+          games:[
+            {year:2006, comp:"מונדיאל", score:"3-0", note:"גרמניה-חוף שנהב"}
+          ],
+          summary:{home:2, draw:1, away:0}
+        }
+      },
+      {
+        date:"20/6", md:2, home:"אקוודור", homeFlag:"🇪🇨", away:"קורסאו", awayFlag:"🇨🇼",
+        venue:"Arrowhead Stadium, קנזס סיטי",
+        pred:"3-0", predType:"home",
+        homeW:87, draw:1, awayW:12,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"25/6", md:3, home:"קורסאו", homeFlag:"🇨🇼", away:"חוף שנהב", awayFlag:"🇨🇮",
+        venue:"Lincoln Financial Field, פילדלפיה",
+        pred:"0-2", predType:"away",
+        homeW:36, draw:27, awayW:36,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"25/6", md:3, home:"אקוודור", homeFlag:"🇪🇨", away:"גרמניה", awayFlag:"🇩🇪",
+        venue:"MetLife Stadium, ניו ג'רסי",
+        pred:"1-2", predType:"away",
+        homeW:38, draw:27, awayW:35,
+        banker:false,
+        h2h: {
+          games:[
+            {year:2006, comp:"מונדיאל", score:"3-0", note:"גרמניה-אקוודור"}
+          ],
+          summary:{home:0, draw:0, away:2}
+        }
+      }
+    ]
+  },
+  F: {
+    teams: "הולנד | יפן | שוודיה | תוניסיה",
+    matches: [
+      {
+        date:"14/6", md:1, home:"הולנד", homeFlag:"🇳🇱", away:"יפן", awayFlag:"🇯🇵",
+        venue:"AT&T Stadium, ארלינגטון",
+        pred:"1-0", predType:"home",
+        homeW:43, draw:27, awayW:30,
+        banker:false,
+        h2h: {
+          games:[
+            {year:2022, comp:"מונדיאל", score:"3-1", note:"הולנד-יפן, שמינית"}
+          ],
+          summary:{home:2, draw:0, away:0}
+        }
+      },
+      {
+        date:"14/6", md:1, home:"שוודיה", homeFlag:"🇸🇪", away:"תוניסיה", awayFlag:"🇹🇳",
+        venue:"Estadio BBVA, מונטריי",
+        pred:"2-0", predType:"home",
+        homeW:47, draw:26, awayW:27,
+        banker:false,
+        h2h: { games:[], summary:{home:1,draw:1,away:0} }
+      },
+      {
+        date:"20/6", md:2, home:"הולנד", homeFlag:"🇳🇱", away:"שוודיה", awayFlag:"🇸🇪",
+        venue:"NRG Stadium, יוסטון",
+        pred:"2-0", predType:"home",
+        homeW:66, draw:22, awayW:12,
+        banker:false,
+        h2h: {
+          games:[
+            {year:1974, comp:"מונדיאל", score:"0-0", note:"גרופ סטייג'"}
+          ],
+          summary:{home:3, draw:2, away:2}
+        }
+      },
+      {
+        date:"20/6", md:2, home:"תוניסיה", homeFlag:"🇹🇳", away:"יפן", awayFlag:"🇯🇵",
+        venue:"Estadio BBVA, מונטריי",
+        pred:"0-2", predType:"away",
+        homeW:10, draw:20, awayW:70,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"25/6", md:3, home:"יפן", homeFlag:"🇯🇵", away:"שוודיה", awayFlag:"🇸🇪",
+        venue:"AT&T Stadium, ארלינגטון",
+        pred:"2-0", predType:"home",
+        homeW:59, draw:24, awayW:17,
+        banker:false,
+        h2h: { games:[], summary:{home:1,draw:0,away:0} }
+      },
+      {
+        date:"25/6", md:3, home:"תוניסיה", homeFlag:"🇹🇳", away:"הולנד", awayFlag:"🇳🇱",
+        venue:"Arrowhead Stadium, קנזס סיטי",
+        pred:"0-0", predType:"draw",
+        homeW:18, draw:76, awayW:6,
+        banker:false,
+        h2h: {
+          games:[
+            {year:1978, comp:"מונדיאל", score:"4-1", note:"הולנד-תוניסיה"}
+          ],
+          summary:{home:0, draw:0, away:2}
+        }
+      }
+    ]
+  },
+  G: {
+    teams: "בלגיה | מצרים | איראן | ניו זילנד",
+    matches: [
+      {
+        date:"15/6", md:1, home:"בלגיה", homeFlag:"🇧🇪", away:"מצרים", awayFlag:"🇪🇬",
+        venue:"Lumen Field, סיאטל",
+        pred:"2-0", predType:"home",
+        homeW:58, draw:24, awayW:18,
+        banker:false,
+        h2h: {
+          games:[
+            {year:1990, comp:"מונדיאל", score:"3-1", note:"בלגיה-מצרים"}
+          ],
+          summary:{home:1, draw:0, away:0}
+        }
+      },
+      {
+        date:"15/6", md:1, home:"איראן", homeFlag:"🇮🇷", away:"ניו זילנד", awayFlag:"🇳🇿",
+        venue:"SoFi Stadium, לוס אנג'לס",
+        pred:"1-0", predType:"home",
+        homeW:27, draw:26, awayW:47,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"21/6", md:2, home:"בלגיה", homeFlag:"🇧🇪", away:"איראן", awayFlag:"🇮🇷",
+        venue:"SoFi Stadium, לוס אנג'לס",
+        pred:"2-0", predType:"home",
+        homeW:80, draw:5, awayW:15,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"21/6", md:2, home:"ניו זילנד", homeFlag:"🇳🇿", away:"מצרים", awayFlag:"🇪🇬",
+        venue:"BC Place, ונקובר",
+        pred:"1-1", predType:"draw",
+        homeW:25, draw:26, awayW:49,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"26/6", md:3, home:"מצרים", homeFlag:"🇪🇬", away:"איראן", awayFlag:"🇮🇷",
+        venue:"Lumen Field, סיאטל",
+        pred:"1-0", predType:"home",
+        homeW:60, draw:24, awayW:16,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"26/6", md:3, home:"ניו זילנד", homeFlag:"🇳🇿", away:"בלגיה", awayFlag:"🇧🇪",
+        venue:"BC Place, ונקובר",
+        pred:"0-2", predType:"away",
+        homeW:9, draw:20, awayW:71,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      }
+    ]
+  },
+  H: {
+    teams: "ספרד | כף ורדה | סעודיה | אורוגוואי",
+    matches: [
+      {
+        date:"15/6", md:1, home:"ספרד", homeFlag:"🇪🇸", away:"כף ורדה", awayFlag:"🇨🇻",
+        venue:"Mercedes-Benz Stadium, אטלנטה",
+        pred:"3-0", predType:"home",
+        homeW:92, draw:1, awayW:7,
+        banker:true,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"15/6", md:1, home:"סעודיה", homeFlag:"🇸🇦", away:"אורוגוואי", awayFlag:"🇺🇾",
+        venue:"Hard Rock Stadium, מיאמי",
+        pred:"0-2", predType:"away",
+        homeW:18, draw:76, awayW:6,
+        banker:false,
+        h2h: {
+          games:[
+            {year:2022, comp:"מונדיאל", score:"0-0", note:"גרופ סטייג', דוחה"}
+          ],
+          summary:{home:0, draw:1, away:0}
+        }
+      },
+      {
+        date:"21/6", md:2, home:"ספרד", homeFlag:"🇪🇸", away:"סעודיה", awayFlag:"🇸🇦",
+        venue:"Mercedes-Benz Stadium, אטלנטה",
+        pred:"2-0", predType:"home",
+        homeW:91, draw:1, awayW:8,
+        banker:false,
+        h2h: { games:[], summary:{home:2,draw:0,away:0} }
+      },
+      {
+        date:"21/6", md:2, home:"אורוגוואי", homeFlag:"🇺🇾", away:"כף ורדה", awayFlag:"🇨🇻",
+        venue:"Hard Rock Stadium, מיאמי",
+        pred:"2-0", predType:"home",
+        homeW:83, draw:3, awayW:14,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"26/6", md:3, home:"ספרד", homeFlag:"🇪🇸", away:"אורוגוואי", awayFlag:"🇺🇾",
+        venue:"Estadio Akron, גואדלחרה",
+        pred:"1-0", predType:"home",
+        homeW:65, draw:21, awayW:14,
+        banker:false,
+        h2h: {
+          games:[
+            {year:1950, comp:"מונדיאל", score:"2-2", note:"גרופ סטייג'"},
+            {year:2010, comp:"ידידות", score:"0-0", note:"אורוגוואי-ספרד"}
+          ],
+          summary:{home:1, draw:2, away:1}
+        }
+      },
+      {
+        date:"26/6", md:3, home:"כף ורדה", homeFlag:"🇨🇻", away:"סעודיה", awayFlag:"🇸🇦",
+        venue:"NRG Stadium, יוסטון",
+        pred:"0-1", predType:"away",
+        homeW:29, draw:27, awayW:45,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      }
+    ]
+  },
+  I: {
+    teams: "צרפת | סנגל | עיראק | נורווגיה",
+    matches: [
+      {
+        date:"16/6", md:1, home:"צרפת", homeFlag:"🇫🇷", away:"עיראק", awayFlag:"🇮🇶",
+        venue:"MetLife Stadium, ניו ג'רסי",
+        pred:"3-0", predType:"home",
+        homeW:89, draw:1, awayW:10,
+        banker:true,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"16/6", md:1, home:"סנגל", homeFlag:"🇸🇳", away:"נורווגיה", awayFlag:"🇳🇴",
+        venue:"Gillette Stadium, פוקסבורו",
+        pred:"1-2", predType:"away",
+        homeW:18, draw:24, awayW:58,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"22/6", md:2, home:"צרפת", homeFlag:"🇫🇷", away:"סנגל", awayFlag:"🇸🇳",
+        venue:"Lincoln Financial Field, פילדלפיה",
+        pred:"2-0", predType:"home",
+        homeW:62, draw:23, awayW:15,
+        banker:false,
+        h2h: {
+          games:[
+            {year:2002, comp:"מונדיאל", score:"0-1", note:"צרפת נפלה מאלופה ל-0 נקודות"},
+            {year:2010, comp:"מונדיאל", score:"0-2", note:"צרפת-סנגל לא נפגשו שם"}
+          ],
+          summary:{home:0, draw:0, away:1}
+        }
+      },
+      {
+        date:"22/6", md:2, home:"עיראק", homeFlag:"🇮🇶", away:"נורווגיה", awayFlag:"🇳🇴",
+        venue:"Gillette Stadium, פוקסבורו",
+        pred:"0-3", predType:"away",
+        homeW:8, draw:19, awayW:74,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"26/6", md:3, home:"נורווגיה", homeFlag:"🇳🇴", away:"צרפת", awayFlag:"🇫🇷",
+        venue:"Gillette Stadium, פוקסבורו",
+        pred:"0-2", predType:"away",
+        homeW:40, draw:27, awayW:33,
+        banker:false,
+        h2h: {
+          games:[
+            {year:1998, comp:"מונדיאל", score:"2-1", note:"נורווגיה-צרפת, הפתעה"}
+          ],
+          summary:{home:1, draw:0, away:1}
+        }
+      },
+      {
+        date:"26/6", md:3, home:"עיראק", homeFlag:"🇮🇶", away:"סנגל", awayFlag:"🇸🇳",
+        venue:"BMO Field, טורונטו",
+        pred:"0-2", predType:"away",
+        homeW:8, draw:19, awayW:74,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      }
+    ]
+  },
+  J: {
+    teams: "ארגנטינה | אלג'יריה | אוסטריה | ירדן",
+    matches: [
+      {
+        date:"16/6", md:1, home:"ארגנטינה", homeFlag:"🇦🇷", away:"אלג'יריה", awayFlag:"🇩🇿",
+        venue:"Arrowhead Stadium, קנזס סיטי",
+        pred:"2-0", predType:"home",
+        homeW:81, draw:4, awayW:15,
+        banker:false,
+        h2h: {
+          games:[
+            {year:2010, comp:"ידידות", score:"0-3", note:"ארגנטינה-אלג'יריה"},
+          ],
+          summary:{home:2, draw:0, away:0}
+        }
+      },
+      {
+        date:"16/6", md:1, home:"אוסטריה", homeFlag:"🇦🇹", away:"ירדן", awayFlag:"🇯🇴",
+        venue:"Levi's Stadium, סנטה קלרה",
+        pred:"2-0", predType:"home",
+        homeW:53, draw:25, awayW:21,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"22/6", md:2, home:"ארגנטינה", homeFlag:"🇦🇷", away:"אוסטריה", awayFlag:"🇦🇹",
+        venue:"AT&T Stadium, ארלינגטון",
+        pred:"2-0", predType:"home",
+        homeW:72, draw:20, awayW:9,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"22/6", md:2, home:"ירדן", homeFlag:"🇯🇴", away:"אלג'יריה", awayFlag:"🇩🇿",
+        venue:"Levi's Stadium, סנטה קלרה",
+        pred:"0-1", predType:"away",
+        homeW:30, draw:27, awayW:43,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"27/6", md:3, home:"ירדן", homeFlag:"🇯🇴", away:"ארגנטינה", awayFlag:"🇦🇷",
+        venue:"AT&T Stadium, ארלינגטון",
+        pred:"0-4", predType:"away",
+        homeW:3, draw:6, awayW:91,
+        banker:true,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"27/6", md:3, home:"אלג'יריה", homeFlag:"🇩🇿", away:"אוסטריה", awayFlag:"🇦🇹",
+        venue:"Arrowhead Stadium, קנזס סיטי",
+        pred:"1-1", predType:"draw",
+        homeW:27, draw:26, awayW:47,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      }
+    ]
+  },
+  K: {
+    teams: "פורטוגל | קונגו | אוזבקיסטן | קולומביה",
+    matches: [
+      {
+        date:"17/6", md:1, home:"פורטוגל", homeFlag:"🇵🇹", away:"קונגו", awayFlag:"🇨🇩",
+        venue:"NRG Stadium, יוסטון",
+        pred:"3-0", predType:"home",
+        homeW:89, draw:1, awayW:10,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"17/6", md:1, home:"אוזבקיסטן", homeFlag:"🇺🇿", away:"קולומביה", awayFlag:"🇨🇴",
+        venue:"Estadio Azteca, מקסיקו סיטי",
+        pred:"0-2", predType:"away",
+        homeW:12, draw:21, awayW:67,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"23/6", md:2, home:"פורטוגל", homeFlag:"🇵🇹", away:"אוזבקיסטן", awayFlag:"🇺🇿",
+        venue:"NRG Stadium, יוסטון",
+        pred:"2-0", predType:"home",
+        homeW:68, draw:21, awayW:11,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"23/6", md:2, home:"קולומביה", homeFlag:"🇨🇴", away:"קונגו", awayFlag:"🇨🇩",
+        venue:"Estadio Akron, גואדלחרה",
+        pred:"2-0", predType:"home",
+        homeW:89, draw:1, awayW:10,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"27/6", md:3, home:"קולומביה", homeFlag:"🇨🇴", away:"פורטוגל", awayFlag:"🇵🇹",
+        venue:"Hard Rock Stadium, מיאמי",
+        pred:"0-3", predType:"away",
+        homeW:35, draw:27, awayW:37,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"27/6", md:3, home:"קונגו", homeFlag:"🇨🇩", away:"אוזבקיסטן", awayFlag:"🇺🇿",
+        venue:"Mercedes-Benz Stadium, אטלנטה",
+        pred:"1-0", predType:"home",
+        homeW:65, draw:22, awayW:13,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      }
+    ]
+  },
+  L: {
+    teams: "אנגליה | קרואטיה | גאנה | פנמה",
+    matches: [
+      {
+        date:"17/6", md:1, home:"אנגליה", homeFlag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿", away:"קרואטיה", awayFlag:"🇭🇷",
+        venue:"AT&T Stadium, ארלינגטון",
+        pred:"2-0", predType:"home",
+        homeW:47, draw:26, awayW:26,
+        banker:false,
+        h2h: {
+          games:[
+            {year:2018, comp:"מונדיאל", score:"1-2", note:"אנגליה-קרואטיה, חצי גמר"},
+            {year:2022, comp:"מונדיאל", score:"0-0", note:"אנגליה-קרואטיה, גרופ"},
+          ],
+          summary:{home:0, draw:2, away:1}
+        }
+      },
+      {
+        date:"17/6", md:1, home:"גאנה", homeFlag:"🇬🇭", away:"פנמה", awayFlag:"🇵🇦",
+        venue:"BMO Field, טורונטו",
+        pred:"1-0", predType:"home",
+        homeW:65, draw:22, awayW:13,
+        banker:false,
+        h2h: { games:[], summary:{home:0,draw:0,away:0} }
+      },
+      {
+        date:"23/6", md:2, home:"אנגליה", homeFlag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿", away:"גאנה", awayFlag:"🇬🇭",
+        venue:"Gillette Stadium, פוקסבורו",
+        pred:"2-0", predType:"home",
+        homeW:90, draw:1, awayW:9,
+        banker:false,
+        h2h: {
+          games:[
+            {year:2010, comp:"ידידות", score:"1-1", note:"ונבלי"}
+          ],
+          summary:{home:2, draw:1, away:0}
+        }
+      },
+      {
+        date:"23/6", md:2, home:"פנמה", homeFlag:"🇵🇦", away:"קרואטיה", awayFlag:"🇭🇷",
+        venue:"BMO Field, טורונטו",
+        pred:"0-1", predType:"away",
+        homeW:16, draw:24, awayW:60,
+        banker:false,
+        h2h: {
+          games:[
+            {year:2018, comp:"מונדיאל", score:"2-0", note:"קרואטיה-פנמה"}
+          ],
+          summary:{home:0, draw:0, away:1}
+        }
+      },
+      {
+        date:"27/6", md:3, home:"פנמה", homeFlag:"🇵🇦", away:"אנגליה", awayFlag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+        venue:"MetLife Stadium, ניו ג'רסי",
+        pred:"0-3", predType:"away",
+        homeW:9, draw:20, awayW:71,
+        banker:false,
+        h2h: {
+          games:[
+            {year:2018, comp:"מונדיאל", score:"1-6", note:"אנגליה-פנמה"}
+          ],
+          summary:{home:0, draw:0, away:1}
+        }
+      },
+      {
+        date:"27/6", md:3, home:"קרואטיה", homeFlag:"🇭🇷", away:"גאנה", awayFlag:"🇬🇭",
+        venue:"Lincoln Financial Field, פילדלפיה",
+        pred:"2-0", predType:"home",
+        homeW:86, draw:2, awayW:12,
+        banker:false,
+        h2h: {
+          games:[
+            {year:2006, comp:"מונדיאל", score:"1-0", note:"קרואטיה-גאנה"}
+          ],
+          summary:{home:1, draw:0, away:0}
+        }
+      }
+    ]
+  }
+};
+
+// ==================== RENDER ====================
+function scoreColor(t) {
+  if(t==="home") return "home-win";
+  if(t==="away") return "away-win";
+  return "draw";
+}
+
+function renderH2H(h2h, home, away) {
+  if(!h2h || h2h.games.length === 0) {
+    return `<div class="h2h-section">
+      <div class="h2h-title">היסטוריית עימותים (מונדיאלים)</div>
+      <div class="h2h-no-data">אין היסטוריה ישירה במונדיאלים - הפגישה הראשונה (או מעט מאוד נתונים)</div>
+    </div>`;
+  }
+
+  const {summary, games} = h2h;
+  const total = summary.home + summary.draw + summary.away;
+
+  return `<div class="h2h-section">
+    <div class="h2h-title">היסטוריית עימותים (מונדיאלים ועוד)</div>
+    <div class="h2h-summary">
+      <span class="h2h-summary-item">סה"כ: <span class="val">${total}</span></span>
+      <span class="h2h-summary-item">ניצ' ${home.split(' ')[0]}: <span class="val g">${summary.home}</span></span>
+      <span class="h2h-summary-item">תיקו: <span class="val d">${summary.draw}</span></span>
+      <span class="h2h-summary-item">ניצ' ${away.split(' ')[0]}: <span class="val r">${summary.away}</span></span>
+    </div>
+    <div class="h2h-results">
+      ${games.map(g => `
+        <div class="h2h-row">
+          <span class="h2h-year">${g.year}</span>
+          <span class="h2h-comp">${g.comp}</span>
+          <span class="h2h-score-cell">${g.score}</span>
+          <span style="font-size:0.63rem;color:var(--text-dim);text-align:left">${g.note||''}</span>
+        </div>
+      `).join('')}
+    </div>
+  </div>`;
+}
+
+function renderMatch(m, idx) {
+  const stored = JSON.parse(localStorage.getItem(`pick_${m.home}_${m.away}`) || '{"pick":"","score":""}');
+  const pickClass1 = stored.pick==="1" ? "selected-1" : "";
+  const pickClassX = stored.pick==="X" ? "selected-X" : "";
+  const pickClass2 = stored.pick==="2" ? "selected-2" : "";
+
+  return `
+  <div class="match-card" id="mc_${m.home}_${m.away}">
+    <div class="match-header">
+      <span class="match-date">📅 ${m.date}</span>
+      <span class="match-round">סבב ${m.md}</span>
+      <span class="match-venue">📍 ${m.venue}</span>
+      ${m.banker ? '<span style="color:var(--gold);font-weight:900">★ בנקר</span>' : ''}
+    </div>
+    <div class="match-body">
+      <div class="teams-row">
+        <div class="team">
+          <span class="team-flag">${m.homeFlag}</span>
+          <span class="team-name">${m.home}</span>
+        </div>
+        <div class="vs-block">
+          <div class="predicted-score ${scoreColor(m.predType)}">${m.pred}</div>
+          <div class="vs-label">תחזית</div>
+        </div>
+        <div class="team away">
+          <span class="team-flag">${m.awayFlag}</span>
+          <span class="team-name">${m.away}</span>
+        </div>
+      </div>
+
+      <div class="win-bar-wrap">
+        <div class="win-bar-labels">
+          <span class="home-pct">${m.homeW}% ${m.home.split(' ')[0]}</span>
+          <span class="draw-pct">תיקו ${m.draw}%</span>
+          <span class="away-pct">${m.away.split(' ')[0]} ${m.awayW}%</span>
+        </div>
+        <div class="win-bar">
+          <div class="bar-home" style="width:${m.homeW}%"></div>
+          <div class="bar-draw" style="width:${m.draw}%"></div>
+          <div class="bar-away" style="width:${m.awayW}%"></div>
+        </div>
+      </div>
+
+      ${renderH2H(m.h2h, m.home, m.away)}
+
+      <div class="my-pick-wrap">
+        <span class="my-pick-label">הניחוש שלי:</span>
+        <div class="pick-btns">
+          <button class="pick-btn ${pickClass1}" onclick="setPick('${m.home}','${m.away}','1',this)">1 (${m.home.split(' ')[0]})</button>
+          <button class="pick-btn ${pickClassX}" onclick="setPick('${m.home}','${m.away}','X',this)">X (תיקו)</button>
+          <button class="pick-btn ${pickClass2}" onclick="setPick('${m.home}','${m.away}','2',this)">2 (${m.away.split(' ')[0]})</button>
+        </div>
+        <input class="pick-score-input" type="text" placeholder="0-0" maxlength="5"
+          value="${stored.score}"
+          onchange="saveScore('${m.home}','${m.away}',this.value)"
+          title="הניחוש שלי לתוצאה מדויקת">
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderGroup(key) {
+  const g = GROUPS[key];
+  const md1 = g.matches.filter(m=>m.md===1);
+  const md2 = g.matches.filter(m=>m.md===2);
+  const md3 = g.matches.filter(m=>m.md===3);
+
+  return `
+  <div class="group-panel ${key==='A'?'active':''}" id="panel-${key}">
+    <div class="group-header">
+      <div class="group-letter">${key}</div>
+      <div class="group-teams">${g.teams.split('|').map(t=>`<span>${t.trim()}</span>`).join(' · ')}</div>
+    </div>
+    <div class="matchday-sep">סבב ראשון</div>
+    ${md1.map((m,i)=>renderMatch(m,i)).join('')}
+    <div class="matchday-sep">סבב שני</div>
+    ${md2.map((m,i)=>renderMatch(m,i)).join('')}
+    <div class="matchday-sep">סבב שלישי (סימולטני)</div>
+    ${md3.map((m,i)=>renderMatch(m,i)).join('')}
+  </div>`;
+}
+
+// Build panels
+document.getElementById('panels').innerHTML = Object.keys(GROUPS).map(renderGroup).join('');
+
+// Tab switching
+document.getElementById('tabs').addEventListener('click', e => {
+  const btn = e.target.closest('.tab');
+  if(!btn) return;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.group-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-'+btn.dataset.group).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+// My picks
+function setPick(home, away, pick, btn) {
+  const key = `pick_${home}_${away}`;
+  const stored = JSON.parse(localStorage.getItem(key)||'{"pick":"","score":""}');
+  stored.pick = stored.pick === pick ? "" : pick;
+  localStorage.setItem(key, JSON.stringify(stored));
+  // Update buttons
+  const card = document.getElementById(`mc_${home}_${away}`);
+  card.querySelectorAll('.pick-btn').forEach(b=>{
+    b.classList.remove('selected-1','selected-X','selected-2');
+  });
+  if(stored.pick) {
+    btn.classList.add('selected-'+stored.pick);
+  }
+}
+
+function saveScore(home, away, val) {
+  const key = `pick_${home}_${away}`;
+  const stored = JSON.parse(localStorage.getItem(key)||'{"pick":"","score":""}');
+  stored.score = val;
+  localStorage.setItem(key, JSON.stringify(stored));
+}
+</script>
+</body>
+</html>
